@@ -11,8 +11,9 @@ div
       display: flex
       align-items: center
       justify-content: center
+      // 1.2em: 中文字型的字比 1em 的行高高一點 ( 字框 ascent + descent 大於 1em ), 行高 1em 時疊在下面的單位底部會被切掉
       .pdl-cell
-        line-height: 1em
+        line-height: 1.2em
         white-space: nowrap
       .pdl-cell[data-name=number]
         font-weight: bold

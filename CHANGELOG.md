@@ -1,5 +1,11 @@
 # Change Logs
 
+## v0.0.7
+
+ - fix bug: the unit's bottom could be clipped. the cells used line-height 1em, but cjk glyphs ( ascent + descent of the
+   font larger than 1em ) are taller than that, so the unit stacked at the bottom stuck out of the chart. cells now use
+   line-height 1.2em ( text at `y: 0.6em` ), and the size fitting counts it
+
 ## v0.0.6
 
  - fix bug: the number's top could be clipped. the svg text used `dominant-baseline: hanging` at the top of the cell, and
