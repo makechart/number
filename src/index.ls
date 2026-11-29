@@ -71,11 +71,15 @@ mod = ({context}) ->
       ..setAttribute \x, (@n.number.getBoundingClientRect!width / 2)
       ..setAttribute \font-size, "#{@size-rate.number * @r.number}em"
       ..setAttribute \font-weight, \bold
-      ..setAttribute \dominant-baseline, \hanging
+      # 跟量尺寸的 html 格子 ( line-height 1em ) 同樣的垂直位置: 字框中線放在格子中間.
+      # 原本用 hanging, hanging 基線比數字頂端低的字型 ( 例如部分中文字型 ) 數字頂端會被 svg 切掉
+      ..setAttribute \y, \0.5em
+      ..setAttribute \dominant-baseline, \central
       ..setAttribute \text-anchor, \middle
       ..textContent = Math.round(@v.run)
     @t.unit
       ..setAttribute \font-size, "#{@size-rate.unit * @r.unit}em"
-      ..setAttribute \dominant-baseline, \hanging
+      ..setAttribute \y, \0.5em
+      ..setAttribute \dominant-baseline, \central
       ..textContent = @v.unit
     if tween and @v.run != @v.number => @start! else @stop!

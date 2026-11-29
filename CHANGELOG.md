@@ -1,5 +1,11 @@
 # Change Logs
 
+## v0.0.6
+
+ - fix bug: the number's top could be clipped. the svg text used `dominant-baseline: hanging` at the top of the cell, and
+   in fonts whose hanging baseline sits below the top of the digits, the digits stuck out above the chart. the number and
+   the unit now use `central` at `y: 0.5em`, the same vertical position as the html cell ( line-height 1em ) the size is fitted with
+
 ## v0.0.5
 
  - add `desc` ( en / zh-TW ) to the config items, shown under the label in the makechart style panel
