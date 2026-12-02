@@ -1,5 +1,10 @@
 # Change Logs
 
+## v0.0.8
+
+ - specify the `@makechart/base` version in `extend` ( `^0.2.2` ), instead of always loading the latest base ( main )
+
+
 ## v0.0.7
 
  - fix bug: the unit's bottom could be clipped. the cells used line-height 1em, but cjk glyphs ( ascent + descent of the
