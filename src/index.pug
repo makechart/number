@@ -17,5 +17,33 @@ div
         white-space: nowrap
       .pdl-cell[data-name=number]
         font-weight: bold
+    // 以下 class 只在設定不是預設值時才加 ( 見 index.ls 的 resize )
+    .pdl-layout > [data-type=layout].align-left
+      align-items: flex-start
+    .pdl-layout > [data-type=layout].align-right
+      align-items: flex-end
+    .pdl-layout > [data-type=layout].unit-none
+      .pdl-cell[data-name=unit]
+        display: none
+    // 單位在右: 數字與單位並排 ( 對齊文字基線 ), 標題自己一列橫跨兩欄
+    .pdl-layout > [data-type=layout].unit-right
+      display: grid
+      grid-template-columns: auto auto
+      align-content: center
+      justify-content: center
+      align-items: baseline
+      .pdl-cell[data-name=unit]
+        margin-left: .3em
+      .pdl-cell[data-name=title]
+        grid-column: 1 / -1
+        justify-self: center
+      &.align-left
+        justify-content: start
+        .pdl-cell[data-name=title]
+          justify-self: start
+      &.align-right
+        justify-content: end
+        .pdl-cell[data-name=title]
+          justify-self: end
 
   script(type="@plotdb/block"): include:lsc index.ls
