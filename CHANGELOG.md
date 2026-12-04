@@ -1,5 +1,22 @@
 # Change Logs
 
+## v0.1.0
+
+ - use `chart.utils.config.from({preset: \default})` for the common options: `margin`, `font`, `color` and `background`
+   ( `palette` is dropped, there is nothing to color )
+ - add appearance options. their defaults keep the current look:
+   - `align` ( `left` / `center` / `right` ): horizontal alignment of the number, unit and title
+   - `number.size`, `number.weight` ( `thin` / `light` / `normal` / `bold` / `black` ), `number.format` ( d3-format;
+     empty rounds to an integer as before, also while rolling )
+   - `unit.size`, `unit.position` ( `below` / `right` / `none` )
+   - `title.show`, `title.text` ( empty uses the bound name column ), `title.position` ( `above` / `below` ), `title.size`
+ - the undeclared `number-size-rate` / `unit-size-rate` saved in old charts still work while `number.size` / `unit.size` are default
+ - fix: the unit was measured at 1em, so a unit size above 1 could overflow the width; it is now measured at its own size
+ - add `tabinfo` for the `number`, `unit` and `title` sections
+ - add style presets ( `mod.styles` ): `default`, `thin` ( thin minimal ), `kpi` ( KPI card: left aligned, title, unit on the right ),
+   `side-unit` ( unit on the right ), `big-unit` ( large unit, title below ), `fill` ( fill width, no unit )
+ - update the outdated snapshots ( left from before v0.0.6 / v0.0.7 ), and add test cases for the styles and the new options
+
 ## v0.0.8
 
  - specify the `@makechart/base` version in `extend` ( `^0.2.2` ), instead of always loading the latest base ( main )
